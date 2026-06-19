@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity Retail Analytics Console</title>
+    <link rel="stylesheet" href="final.css">
+</head>
+<body class="dark-theme">
+
+    <nav class="top-nav">
+        <div class="logo-area">⚡ CORE<span>HUB</span></div>
+        <div class="search-wrapper">
+            <input type="text" id="query-search" placeholder="Filter index search...">
+        </div>
+        <div class="nav-actions">
+            <button id="view-cart-trigger" class="bag-action-btn">
+                Cart Box [<span id="cart-badge">0</span>]
+            </button>
+        </div>
+    </nav>
+
+    <div class="workspace">
+        <aside class="control-deck">
+            <div class="panel-card">
+                <h5>Inventory Segment</h5>
+                <select id="cat-selector" class="custom-select">
+                    <option value="all">View Complete Index</option>
+                    <option value="men's clothing">Men's Apparel</option>
+                    <option value="women's clothing">Women's Apparel</option>
+                    <option value="electronics">Consumer Tech</option>
+                    <option value="jewelery">Fine Jewelry</option>
+                </select>
+            </div>
+
+            <div class="panel-card">
+                <h5>Data Aggregates</h5>
+                <div class="analytics-metrics">
+                    <div class="metric-row">Items Available: <span id="m-count" class="high-contrast">-</span></div>
+                    <div class="metric-row">Mean Pricing: <span id="m-avg" class="high-contrast">-</span></div>
+                    <div class="metric-row">Peak Boundary: <span id="m-high" class="high-contrast">-</span></div>
+                    <div class="metric-row">Floor Boundary: <span id="m-low" class="high-contrast">-</span></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="display-bay">
+            <div id="loader" class="fallback-text">Syncing with server node matrix...</div>
+            <div id="toast-banner" class="status-toast hidden"></div>
+            <div id="catalog-container" class="item-matrix-grid"></div>
+        </main>
+    </div>
+
+    <div id="cart-panel" class="cart-overlay overlay-collapsed">
+        <div class="overlay-header">
+            <h4>Current Order Allocation</h4>
+            <button id="hide-cart-trigger" class="close-overlay-btn">&times;</button>
+        </div>
+        <div id="bag-items" class="overlay-scroll-container">
+            </div>
+        <div class="overlay-footer">
+            <div class="summary-line">
+                <span>Aggregate Balance:</span>
+                <span id="bag-subtotal" class="neon-text">$0.00</span>
+            </div>
+            <button class="checkout-submit-btn">Execute Check-out Protocol</button>
+        </div>
+    </div>
+
+    <script src="final.js"></script>
+</body>
+</html>
